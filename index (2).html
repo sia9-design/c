@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>إيثان.. أنت أعظم هدية في حياتي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a2f44 0%, #1a4d6b 100%);
+            font-family: 'Segoe UI', 'Tahoma', 'Cairo', system-ui, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        /* قلوب ونجوم متحركة */
+        .bg-deco {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.5;
+            animation: floatHeart 8s linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* بطاقة الترحيب الكبيرة مع الصورة الشخصية */
+        .hero {
+            background: rgba(255,255,240,0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 60px 60px 60px 20px;
+            padding: 40px 30px;
+            margin: 30px 0;
+            text-align: center;
+            border: 1px solid rgba(255,215,0,0.5);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #FFD966;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #FFD966, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #FFB347;
+            color: #1e2a36;
+            font-weight: bold;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+
+        .btn-video {
+            background: #ff7e5e;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 0 #b13e20;
+            font-family: inherit;
+        }
+
+        .btn-video:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #b13e20;
+        }
+
+        .section {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 30px;
+            margin: 40px 0;
+            border-right: 8px solid #FFD966;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            border-bottom: 2px solid #FFD966;
+            padding-bottom: 5px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #fef9e8;
+            color: #1e2a36;
+            border-radius: 28px;
+            overflow: hidden;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card p {
+            padding: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .reasons-list {
+            list-style: none;
+            font-size: 1.2rem;
+        }
+
+        .reasons-list li {
+            background: rgba(255,255,200,0.2);
+            margin: 12px 0;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .message-box {
+            background: #2c5a72;
+            border-radius: 30px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .friend-video {
+            background: #00000044;
+            border-radius: 30px;
+            padding: 15px;
+        }
+
+        .print-btn {
+            background: #28a745;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            margin: 15px auto;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.1rem; }
+            .section h2 { font-size: 1.5rem; }
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .video-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .video-container {
+            background: black;
+            padding: 20px;
+            border-radius: 40px;
+            width: 80%;
+            max-width: 700px;
+            position: relative;
+        }
+        .video-container iframe {
+            width: 100%;
+            height: 350px;
+            border-radius: 20px;
+        }
+        .close-vid {
+            background: white;
+            border: none;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-deco" id="heartsContainer"></div>
+
+<div class="container">
+    <!-- القسم الرئيسي مع صورة إيثان -->
+    <div class="hero">
+        <!-- هنا يمكنك إضافة صورة إيثان: غيري الرابط أدناه بصورة حقيقية له -->
+        <img src="images/5.jpeg" alt="إيثان" class="profile-img" id="ethanProfileImg">
+        <h1>✨ إيثان.. أنت أروع ما في حياتي ✨</h1>
+        <div class="badge">⭐ بطل اليوم وكل يوم ⭐</div>
+        <p>هذا الموقع ملكك أنت وحدك.. دليلي للعالم بأنك <strong style="color:#FFD966;">أهم إنسان في وجودي</strong> 💖</p>
+        <button class="btn-video" id="watchVideoBtn">🎥 شاهد رسالتي إليك 🎥</button>
+    </div>
+
+    <!-- معرض اللحظات (وهو كبير) -->
+    <div class="section">
+        <h2>📸 اللحظات برفقتك اجمل الاوقات</h2>
+        <div class="gallery">
+    <div class="card">
+        <img src="images/ethan_icecream.jpeg" alt="لحظة سعيدة">
+        <p> لحظات سعيدة مع الآيس كريم</p>
+    </div>
+    <div class="card">
+        <img src="images/ethan_selfie.jpeg" alt="ذكرى جميلة">
+        <p> ذكرى جميلة</p>
+    </div>
+    <div class="card">
+        <img src="images/ethan_chim.jpeg" alt="مع Chimmy">
+        <p>🐥 مع Chimmy</p>
+    </div>
+    <div class="card">
+        <img src="images/ethan_headphones.jpeg" alt="وقت الموسيقى">
+        <p>🎧 وقت الموسيقى</p>
+    </div>
+</div>
+        <p style="margin-top:12px; font-style:italic;">كل صورة هنا تحكي قصة نجاحك وجمالك 🏆</p>
+    </div>
+
+    <!-- قائمة الأسباب (خاصة بإيثان، بلا أخت، ومع دعوات) -->
+    <div class="section">
+        <h2>🌟 10 أسباب تجعلك أعظم هدية في عمري</h2>
+        <ul class="reasons-list" id="reasonsList">
+        <li>لأن نداءك لي بـ «أمي» يذيب قلبي ويشعرني بأغلى لقب في الوجود</li>
+        <li>لأن قلبك الطيب وبراءتك هما كنزي، وتجعل أيامي مليئة بالضحك والدفء</li>
+        <li>أنك سندي في لحظات الضعف، ووجودك بجانبي يعطيني قوة لا توصف</li>
+        <li>لأنك تهتم بي وتراعي مشاعري، فأنت رجل صغير بقلب كبير وروح طيبة</li>
+        <li>لأن ضحكتك الصادقة كفيلة بأن تمحو كل همومي وتجعلني أنسى تعب الأيام</li>
+        <li>لأنك تحترم الكبير وتحن على الصغير، مما يجعلني فخورة بك كل يوم</li>
+        <li>لأنك طموح ومجتهد، وأرى في عينيك مستقبلاً مشرقاً يجعلني أبتسم دائماً</li>
+        <li>لأنك تجعلني أكتشف معنى الحب غير المشروط، فأنت نعمة من الله لا أستغني عنها</li>
+        <li>لأنك دائماً ما تحرص على راحتي وسعادتي</li>
+        <li>لأنك ببساطة «إيثان»..  فأنت أغلى ما أملك"</li>
+        </ul>
+    </div>
+
+    <!-- رسائل من العائلة والأصدقاء -->
+    <div class="section">
+        <h2>👨‍👩‍👧 كلمات دافئة من القلب</h2>
+        <div class="friend-video">
+            <p>📹 رسائل من الذين يحبونك:</p>
+            <div style="background:#1e3a4a; border-radius:20px; padding:15px; margin-top:10px;">
+                <p>💬 <strong>اهانيثيا :</strong> "ايثي بيثي لتعلم اني احبك رغم كل اختلافاتنا وشجاراتنا الا ان لك مكانة في قلبي مميزة احبك"</p>
+                <p>💬 <strong>ماركوس:</strong> "أنتَ البهجة التي أرسلها الله إلى قلبي متأخرة، لكنها جاءت كاملة"</p>
+                <p>💬 <strong> جدتك :</strong> "إِلَى حَفِيدِي الصَّغِيرِ إِيثَان أَنتَ لَيسَ مُجَرَّدَ طِفلٍ فِي عائِلَتِنَا…أَنتَ الفَرَحُ الَّذِي يَدخُلُ قُلُوبَنَا دُونَ اِستِئذان وَالضِّحكَةُ الَّتِي تُغَيِّرُ مَزاجَ يَومٍ كامِلٍ بِبَساطَة"</p>
+            </div>
+            <p style="margin-top:15px;">✉️ يمكنك لاحقاً إضافة رسالة صوتية أو فيديو من أحبائك هنا</p>
+        </div>
+    </div>
+
+    <!-- جدول المكافآت/الوقت الممتع -->
+    <div class="section">
+        <h2>🎁 وقت المكافأة .. لحظاتنا الجميلة معاً</h2>
+        <div class="message-box">
+            <p>✅ إذا أتممت مهامك أو ساعدت أحداً .. سأكون في انتظارك لنستمتع معاً</p>
+            <p>🎉 الخروج سوياً / ممارسة لعبتك المفضلة / تحضير وجبة شهية ♥️</p>
+            <button class="print-btn" id="certificateBtn">🖨️ اضغط هنا لطباعة شهادة تقدير باسم "إيثان" 🖨️</button>
+        </div>
+    </div>
+
+    <footer>
+        💌 هذا الموقع سري للغاية .. مخصص لعيون إيثان فقط 💌<br>
+        أحبك أكثر مما تتخيل يا ابني ✨
+    </footer>
+</div>
+
+<!-- نافذة الفيديو -->
+<div class="video-overlay" id="videoOverlay">
+    <div class="video-container">
+        <button class="close-vid" id="closeVideoBtn">✖</button>
+        <iframe id="youtubeFrame" src="https://youtu.be/rtWdqzqY7cM?si=HvyVy-t76bypMpXD" frameborder="0" allowfullscreen></iframe>
+        <p style="color:white; text-align:center; margin-top:10px;">⭐ شاهد الفيديو لتسمع كلماتي لك ⭐</p>
+    </div>
+</div>
+
+<script>
+    // 1. معرض اللحظات وهو كبير (يمكنك تغيير الصور وأوصافها)
+   const achievements = [
+    { 
+        img: "images/ethan_icecream.jpeg", 
+        title: "لحظات سعيدة مع الآيس كريم"  
+    },
+    { 
+        img: "images/ethan_selfie.jpg.jpeg", 
+        title: "ذكرى جميلة"
+    },
+    { 
+        img: "images/ethan_chim.jpeg", 
+        title: "🐥 مع Chimmy" 
+    },
+    { 
+        img: "images/ethan_headphones.jpeg", 
+        title: "🎧 وقت الموسيقى" 
+    }
+];
+    // 2. الأسباب المعدلة لإيثان (بدون أخت، مع دعوات)
+// قائمة الأسباب
+const reasons = [
+    "لأن نداءك لي بـ «أمي» يذيب قلبي ويشعرني بأغلى لقب في الوجود",
+    "لأن قلبك الطيب وبراءتك هما كنزي، وتجعل أيامي مليئة بالضحك والدفء",
+    "لأنك سندي في لحظات الضعف، ووجودك بجانبي يعطيني قوة لا توصف",
+    "لأنك تهتم بي وتراعي مشاعري، فأنت رجل صغير بقلب كبير وروح طيبة",
+    "لأن ضحكتك الصادقة كفيلة بأن تمحو كل همومي وتجعلني أنسى تعب الأيام",
+    "لأنك تحترم الكبير وتحن على الصغير، مما يجعلني فخورة بك كل يوم",
+    "لأنك طموح ومجتهد، وأرى في عينيك مستقبلاً مشرقاً يجعلني أبتسم دائماً",
+    "لأنك تجعلني أكتشف معنى الحب غير المشروط، فأنت نعمة من الله لا أستغني عنها",
+    "لأنك دائماً ما تحرص على راحتي وسعادتي، ودعواتك يا بني هي سر طمأنينتي",
+    "لأنك ببساطة «إيثان».. ولأن الله اختارك ليكون ابني، فأنت أغلى ما أملك"
+];
+
+const reasonsList = document.getElementById("reasonsList");
+
+function loadReasons() {
+    if(reasonsList) {
+        reasonsList.innerHTML = "";
+        reasons.forEach((reason) => {
+            const li = document.createElement("li");
+            li.innerHTML = `⭐ ${reason}`;
+            reasonsList.appendChild(li);
+        });
+    }
+}
+// 3. الفيديو
+document.addEventListener("DOMContentLoaded", function() {
+    const videoBtn = document.getElementById("watchVideoBtn");
+    const videoOverlay = document.getElementById("videoOverlay");
+    const closeVideo = document.getElementById("closeVideoBtn");
+    const youtubeFrame = document.getElementById("youtubeFrame");
+
+    if(videoBtn && videoOverlay && closeVideo && youtubeFrame) {
+        videoBtn.addEventListener("click", () => {
+            videoOverlay.classList.add("active");
+            // الفيديو الجديد بتاعك
+            youtubeFrame.src = "https://www.youtube.com/embed/rtWdqzqY7cM?autoplay=1";
+        });
+        
+        closeVideo.addEventListener("click", () => {
+            videoOverlay.classList.remove("active");
+            youtubeFrame.src = "https://www.youtube.com/embed/rtWdqzqY7cM?autoplay=0";
+        });
+        
+        videoOverlay.addEventListener("click", (e) => {
+            if(e.target === videoOverlay) {
+                videoOverlay.classList.remove("active");
+                youtubeFrame.src = "https://www.youtube.com/embed/rtWdqzqY7cM?autoplay=0";
+            }
+        });
+    }
+});
+
+    // 4. شهادة التقدير باسم إيثان
+    const certBtn = document.getElementById("certificateBtn");
+    certBtn.addEventListener("click", () => {
+        const win = window.open();
+        win.document.write(`
+            <html dir="rtl">
+            <head><title>شهادة فخر لإيثان</title>
+            <style>
+                body { font-family: 'Cairo', sans-serif; padding: 40px; background: #fdf8e7; text-align: center; }
+                .cert { border: 12px double goldenrod; padding: 40px; background: white; border-radius: 30px; max-width: 700px; margin: auto; }
+                h1 { color: #b45f1b; }
+                .sign { margin-top: 40px; font-style: italic; }
+            </style>
+            </head>
+            <body>
+            <div class="cert">
+                <h1>🏅 شهادة تقدير واعتزاز 🏅</h1>
+                <h2>إلى ابني الغالي <span style="color:#c45100;">إيثان</span></h2>
+                <p style="font-size:1.2rem;">أنت مصدر فخري وسعادتي لأنك:</p>
+                <ul style="text-align:right; display:inline-block; font-size:1rem;">
+                    <li>🌟 شاب خلوق ومحترم</li>
+                    <li>🌟 مجتهد وناجح في دراستك</li>
+                    <li>🌟ولانك ذو قلب نقي وصافي  </li>
+                </ul>
+                <p>أنا فخورة بك جداً وأحبك أكثر مما تتصور.</p>
+                <div class="sign">━━━━━━━━━<br> أمك (أحبك للأبد يا إيثان)</div>
+            </div>
+            <script>window.print();<\/script>
+            </body>
+            </html>
+        `);
+        win.document.close();
+    });
+
+    // 5. إمكانية تعديل صورة إيثان الشخصية بسهولة
+    const profileImg = document.getElementById("ethanProfileImg");
+    // تنبيه: يمكنك تغيير الصورة عن طريق النقر عليها (لتحديد ملف من جهازك)
+    profileImg.style.cursor = "pointer";
+    profileImg.addEventListener("click", () => {
+        const newImg = prompt("أدخلي رابط صورة إيثان (أو اتركيه فارغاً لاختيار ملف من جهازك):", profileImg.src);
+        if(newImg && newImg.trim() !== "") {
+            profileImg.src = newImg;
+        } else if(newImg === "") {
+            // فتح نافذة لاختيار ملف (طريقة بسيطة)
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    profileImg.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            };
+            input.click();
+        }
+    });
+
+    // أيضا إمكانية تغيير صور المعرض بسهولة (بالضغط على أي صورة)
+    function makeImagesEditable() {
+        document.querySelectorAll('.card img').forEach(img => {
+            img.style.cursor = "pointer";
+            img.addEventListener('click', function(e) {
+                const newSrc = prompt("أدخلي رابط الصورة الجديدة (أو اتركيه فارغاً لاختيار ملف):", this.src);
+                if(newSrc && newSrc.trim() !== "") {
+                    this.src = newSrc;
+                } else if(newSrc === "") {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    input.accept = 'image/*';
+                    input.onchange = (ev) => {
+                        const file = ev.target.files[0];
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            this.src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    };
+                    input.click();
+                }
+            });
+        });
+    }
+
+    // 6. قلوب متحركة
+    function createHeart() {
+        const heartDiv = document.createElement('div');
+        heartDiv.classList.add('heart');
+        heartDiv.innerHTML = ['❤️', '🧡', '💛', '💖', '✨', '⭐', '🌟'][Math.floor(Math.random()*7)];
+        heartDiv.style.left = Math.random() * 100 + '%';
+        heartDiv.style.fontSize = Math.random() * 25 + 15 + 'px';
+        heartDiv.style.animationDuration = Math.random() * 4 + 4 + 's';
+        heartDiv.style.opacity = Math.random() * 0.6 + 0.3;
+        document.getElementById('heartsContainer').appendChild(heartDiv);
+        setTimeout(() => heartDiv.remove(), 8000);
+    }
+    setInterval(createHeart, 700);
+
+    loadGallery();
+    loadReasons();
+    setTimeout(makeImagesEditable, 500); // لجعل الصور قابلة للتغيير بعد التحميل
+
+    // رسالة ترحيب بسيطة بالكونسول (للأم)
+    console.log("تم تجهيز موقع إيثان بنجاح. يمكنك تعديل الصور بالضغط عليها مباشرة.");
+</script>
+</body>
+</html>
